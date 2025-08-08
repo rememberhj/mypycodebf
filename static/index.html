@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>支撑中心工具下载中心</title>
+    <style>
+        :root {
+            --primary-blue: #1a73e8;
+            --accent-orange: #ff6d00;
+            --accent-green: #34a853;
+            --accent-purple: #a142f4;
+            --security-red: #ea4335;
+            --trust-blue: #4285f4;
+            --browser-yellow: #fbbc05;
+            --camera-blue: #00bcd4;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: #f0f4f8;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: var(--primary-blue);
+            text-align: center;
+            border-bottom: 3px solid var(--accent-orange);
+            padding-bottom: 15px;
+        }
+        .search-container {
+            margin: 20px auto;
+            max-width: 500px;
+            display: flex;
+            gap: 10px;
+        }
+    
+         #searchInput {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+    
+        #searchInput:focus {
+            border-color: var(--primary-blue);
+        }
+    
+        .search-container button {
+            padding: 10px 20px;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+    
+        .search-container button:hover {
+            background-color: #0d5bba;
+        }
+        .search-container {
+            margin: 20px auto;
+            max-width: 500px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            width: 20px;
+            height: 20px;
+            fill: #999;
+        }
+
+        #searchInput {
+            flex: 1;
+            padding: 10px 15px 10px 40px;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        #searchInput:focus {
+            border-color: var(--primary-blue);
+        }
+
+        .search-container button {
+            padding: 10px 20px;
+            background-color: var(--accent-green);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            white-space: nowrap;
+        }
+
+        .search-container button:hover {
+            background-color: #2d8b57;
+        }
+        .download-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .download-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-list {
+            list-style-type: decimal;
+            padding-left: 25px;
+            color: #666;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .host-btn { background: var(--accent-green); }
+        .reader-btn { background: var(--accent-purple); }
+        .zero-trust-btn { background: var(--trust-blue); }
+        .antivirus-btn { background: var(--security-red); }
+        .chrome-btn { background: var(--browser-yellow); color: #333; }
+        .antivirus-btn { background: var(--security-red); }
+
+        .color-palette {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        .color-box {
+            width: 50px;
+            height: 50px;
+            margin: 0 10px;
+            border-radius: 8px;
+        }
+        .camera-btn { 
+            background: var(--camera-blue); color: #333;}
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+            background-color: #f9f9f9;
+            border-radius: 0 0 10px 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>IT工具下载中心</h1>
+        <div class="search-container">
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24">
+                    <path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 0 0 1.48-5.34c-.47-2.78-2.79-5-5.59-5.34a6.505 6.505 0 0 0-7.27 7.27c.34 2.8 2.56 5.12 5.34 5.59a6.5 6.5 0 0 0 5.34-1.48l.27.28v.79l4.25 4.25c.41.41 1.08.41 1.49 0 .41-.41.41-1.08 0-1.49L15.5 14zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+                <input type="text" id="searchInput" placeholder="输入工具名称搜索..." oninput="searchTools()">
+            </div>
+            <button onclick="resetSearch()">显示全部</button>
+        </div>
+        <!-- 色彩展示 -->
+        <div class="color-palette">
+            <div class="color-box" style="background: var(--primary-blue)"></div>
+            <div class="color-box" style="background: var(--accent-orange)"></div>
+            <div class="color-box" style="background: var(--accent-green)"></div>
+            <div class="color-box" style="background: var(--accent-purple)"></div>
+            <div class="color-box" style="background: var(--trust-blue)"></div>
+            <div class="color-box" style="background: var(--security-red)"></div>
+            <div class="color-box" style="background: var(--browser-yellow)"></div>
+        </div>
+
+        <!-- Host文件下载 -->
+        <div class="download-card">
+            <h2>Host文件配置工具</h2>
+            <p>版本：v2.1.5 | 更新时间：2025-05-28</p>
+            <ol class="step-list">
+                <li>下载并解压配置文件包</li>
+                <li>将hosts文件复制到 C:\Windows\System32\drivers\etc</li>
+                <li>覆盖原有文件</li>
+            </ol>
+            <a href="/download/hosts" class="download-btn host-btn">立即下载</a>
+            <span class="download-count" id="count-hosts" style="display: none;">0次下载</span>
+
+        </div>
+
+        <!-- 读卡器控件 -->
+        <div class="download-card">
+            <h2>身份证读卡器控件</h2>
+            <p>版本：V5.0.10_01 </p>
+            <ol class="step-list">
+                <li>关闭所有浏览器窗口</li>
+                <li>安装控件后重启计算机</li>
+                <li>插入读卡器等待自动识别</li>
+            </ol>
+            <a href="/download/reader" class="download-btn reader-btn">下载安装包</a>
+        </div>
+        <!-- 谷歌浏览器41版本 -->
+        <div class="download-card">
+            <h2>森锐高拍仪和活体驱动打包</h2>
+            <p>版本：v3.2.8 | 支持Windows 7/10/11</p>
+            <ol class="step-list">
+                <li>1、关闭所有浏览器窗口</li>
+                <li>2、按提示点击下一步或"next"</li>
+            </ol>
+            <a href="/download/senrui-camera" class="download-btn camera-btn">下载驱动</a>
+        </div>
+         <!-- 谷歌浏览器41版本 -->
+         <div class="download-card">
+            <h2>谷歌浏览器41企业版</h2>
+            <p>版本：41.0.2272.118 | 兼容旧版系统专用</p>
+            <ol class="step-list">
+                <li>下载后解压放在我的电脑任意一个盘(注意不能直接放在桌面)</li>
+                <li>解压后打开文件把ChromePortable.exe拖住放到工作空间</li>
+               
+            </ol>
+            <a href="/download/chrome41" class="download-btn chrome-btn">下载谷歌41浏览器</a>
+        </div>
+        <!-- 零信任客户端 -->
+        <div class="download-card">
+            <h2>零信任安全客户端</h2>
+            <p>版本：v3.2.0 | 企业安全准入系统</p>
+            <ol class="step-list">
+                <li>根据提示点击下一步或"next"</li>
+                <li>安装后建议重启电脑</li>
+                <li>注意：必须先安装亚信杀毒软件</li>
+            </ol>
+            <a href="/download/zero-trust" class="download-btn zero-trust-btn">下载零信任客户端</a>
+        </div>
+
+        <!-- 亚信杀毒软件 -->
+        <div class="download-card">
+            <h2>亚信终端安全软件</h2>
+            <p>版本：v5.0.8 | 病毒库日期：2025-05-28</p>
+            <ol class="step-list">
+                <li>卸载其他安全软件</li>
+                <li>安装亚信终端安全软件</li>
+            </ol>
+            <a href="/download/antivirus" class="download-btn antivirus-btn">下载安全软件</a>
+        </div>
+        <div class="download-card">
+            <h2>对比小工具下载</h2>
+            <p>版本：v2.5.3 | 支持Windows/MacOS</p>
+            <ol class="step-list">
+                <li>打开exe文件</li>
+                <li>导入要对比数据</li>
+                <li>输入关键字进行对比</li>
+            </ol>
+            <a href="/download/hjaa" class="download-btn" style="background: var(--accent-orange);">下载小工具</a>
+        </div>
+        <div class="download-card"><h2>异地补卡工具包</h2>
+            <p>版本：v1.2.3 | 包含操作指南</p>
+            <ol class="step-list">
+                <li>下载异地补卡工具包</li>
+                <li>根据文档进行安装设置</li>  
+            </ol>
+            <a href="/download/remote-card" class="download-btn remotecard-btn" style="background: #1a73e8;">下载工具包</a>
+            <span class="download-count" id="count-remote-card" style="display: none;">0次下载</span>
+        </div>
+
+        <footer class="footer">
+            <p>版权所有 © 2025.5.28 WsTelIT | 技术支持：IT支撑中心</p>
+            <p>联系电话：19989964008 | 服务邮箱：hej1chinatelecom.cn</p>
+        </footer>
+    </div>
+</body>
+
+</html><script>
+    // 定义与后端一致的文件映射
+    const ALLOWED_FILES = {
+        'hosts': 'hosts',
+        'reader': '电信集团云读卡控件V5.0.10_01.exe',
+        'zero-trust': 'zTrust[https@ztrust.yn.189.cn]_[WinServer].exe',
+        'chrome41': '谷歌41版本浏览器.zip',
+        'antivirus': 'agent_149_x64.msi',
+        'senrui-camera': '森锐V1.01.07_01_活体和无纸化.exe',
+        'hjaa':'hjaa.exe',
+        'remote-card': '异地补卡工具和操作指南包.zip' 
+    };
+
+    // 异步加载统计
+    // async function loadStats() {
+    //     try {
+    //         // 1. 获取统计数据
+    //         const response = await fetch('/stats');
+            
+    //         // 2. 检查响应状态
+    //         if (!response.ok) {
+    //             throw new Error(`HTTP错误! 状态码: ${response.status}`);
+    //         }
+            
+    //         // 3. 解析JSON数据
+    //         const stats = await response.json();
+    //         console.log('获取到的统计数据:', stats); // 调试用
+            
+    //         // 4. 更新页面显示
+    //         for (const [key, filename] of Object.entries(ALLOWED_FILES)) {
+    //             const count = stats[filename] || 0; // 如果没有记录则显示0
+    //             const elem = document.getElementById(`count-${key}`);
+    //             if (elem) {
+    //                 elem.textContent = `${count}次下载`;
+    //             }
+    //         }
+    //     } catch (error) {
+    //         console.error('加载统计失败:', error);
+    //         // 可以在这里添加错误显示逻辑
+    //         document.querySelectorAll('.download-count').forEach(el => {
+    //             el.textContent = '统计加载失败';
+    //         });
+    //     }
+    // }
+    function searchTools() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.download-card');
+        
+        if (searchTerm === '') {
+            resetSearch();
+            return;
+        }
+    
+        cards.forEach(card => {
+            const title = card.querySelector('h2').textContent.toLowerCase();
+            card.style.display = title.includes(searchTerm) ? 'block' : 'none';
+        });
+    }
+
+    function resetSearch() {
+        document.getElementById('searchInput').value = '';
+        document.querySelectorAll('.download-card').forEach(card => {
+            card.style.display = 'block';
+        });
+    }
+    // 页面加载时获取统计
+    //window.addEventListener('DOMContentLoaded', loadStats);
+</script>
